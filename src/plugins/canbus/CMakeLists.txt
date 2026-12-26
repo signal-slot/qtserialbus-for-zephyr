@@ -1,7 +1,10 @@
 # Copyright (C) 2022 The Qt Company Ltd.
 # SPDX-License-Identifier: BSD-3-Clause
 
-add_subdirectory(virtualcan)
+# The virtual CAN bus runs over TCP.
+if(TARGET Qt::Network)
+    add_subdirectory(virtualcan)
+endif()
 if(QT_FEATURE_socketcan)
     add_subdirectory(socketcan)
 endif()
