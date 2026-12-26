@@ -14,6 +14,11 @@ qt_internal_add_plugin(VectorCanBusPlugin
         vectorcanbackend.cpp vectorcanbackend.h vectorcanbackend_p.h
     LIBRARIES
         Qt::Core
-        Qt::Network
         Qt::SerialBus
+)
+# Only for QTBUG-86533: link the QtNetwork that was built, when
+# QtSerialBus links it (feature modbus-tcp).
+qt_internal_extend_target(VectorCanBusPlugin CONDITION TARGET Qt::Network
+    LIBRARIES
+        Qt::Network
 )

@@ -9,8 +9,13 @@ qt_internal_add_test(tst_qcanbus
     SOURCES
         tst_qcanbus.cpp
     LIBRARIES
-        Qt::Network
         Qt::SerialBus
+)
+# Only for QTBUG-86533: link the QtNetwork that was built, when
+# QtSerialBus links it (feature modbus-tcp).
+qt_internal_extend_target(tst_qcanbus CONDITION TARGET Qt::Network
+    LIBRARIES
+        Qt::Network
 )
 
 # should be
