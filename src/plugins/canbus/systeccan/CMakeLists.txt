@@ -14,6 +14,11 @@ qt_internal_add_plugin(SystecCanBusPlugin
         systeccanbackend.cpp systeccanbackend.h systeccanbackend_p.h
     LIBRARIES
         Qt::Core
-        Qt::Network
         Qt::SerialBus
+)
+# Only for QTBUG-86533: link the QtNetwork that was built, when
+# QtSerialBus links it (feature modbus-tcp).
+qt_internal_extend_target(SystecCanBusPlugin CONDITION TARGET Qt::Network
+    LIBRARIES
+        Qt::Network
 )

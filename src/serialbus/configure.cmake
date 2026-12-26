@@ -35,6 +35,11 @@ qt_feature("socketcan_fd" PRIVATE
     LABEL "Socket CAN FD"
     CONDITION LINUX AND QT_FEATURE_socketcan AND TEST_socketcan_fd
 )
+qt_feature("modbus-tcp" PUBLIC
+    LABEL "TCP Support"
+    PURPOSE "Enables TCP-based Modbus Support"
+    CONDITION TARGET Qt::Network
+)
 qt_feature("modbus-serialport" PUBLIC
     LABEL "SerialPort Support"
     PURPOSE "Enables Serial-based Modbus Support"
@@ -43,6 +48,7 @@ qt_feature("modbus-serialport" PUBLIC
 qt_configure_add_summary_section(NAME "Qt SerialBus")
 qt_configure_add_summary_entry(ARGS "socketcan")
 qt_configure_add_summary_entry(ARGS "socketcan_fd")
+qt_configure_add_summary_entry(ARGS "modbus-tcp")
 qt_configure_add_summary_entry(ARGS "modbus-serialport")
 qt_configure_end_summary_section() # end of "Qt SerialBus" section
 qt_configure_add_report_entry(
