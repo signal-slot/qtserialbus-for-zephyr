@@ -6,6 +6,7 @@ if(android_app OR
         AND NOT ANDROID
         AND NOT UIKIT
         AND NOT WASM
-        AND NOT rtems))
+        AND NOT rtems
+        AND NOT ZEPHYR))
         add_subdirectory(canbusutil)
 endif()
