@@ -29,21 +29,27 @@ qt_internal_add_module(SerialBus
         qmodbuspdu.cpp qmodbuspdu.h
         qmodbusreply.cpp qmodbusreply.h
         qmodbusserver.cpp qmodbusserver.h qmodbusserver_p.h
-        qmodbustcpclient.cpp qmodbustcpclient.h qmodbustcpclient_p.h
-        qmodbustcpserver.cpp qmodbustcpserver.h qmodbustcpserver_p.h
         qtserialbusglobal.h
     LIBRARIES
         Qt::CorePrivate
     PUBLIC_LIBRARIES
         Qt::Core
-        Qt::Network  # TODO: QTBUG-86533 workaround, Qt::Network should be moved to LIBRARIES
     PRIVATE_MODULE_INTERFACE
         Qt::CorePrivate
-        Qt::Network
 )
 
 ## Scopes:
 #####################################################################
+
+qt_internal_extend_target(SerialBus CONDITION QT_FEATURE_modbus_tcp
+    SOURCES
+        qmodbustcpclient.cpp qmodbustcpclient.h qmodbustcpclient_p.h
+        qmodbustcpserver.cpp qmodbustcpserver.h qmodbustcpserver_p.h
+    PUBLIC_LIBRARIES
+        Qt::Network  # TODO: QTBUG-86533 workaround, Qt::Network should be moved to LIBRARIES
+    PRIVATE_MODULE_INTERFACE
+        Qt::Network
+)
 
 qt_internal_extend_target(SerialBus CONDITION QT_FEATURE_modbus_serialport
     SOURCES
