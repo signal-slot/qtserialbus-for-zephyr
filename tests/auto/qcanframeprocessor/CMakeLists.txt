@@ -11,7 +11,12 @@ qt_internal_add_test(tst_qcanframeprocessor
     SOURCES
         tst_qcanframeprocessor.cpp
     LIBRARIES
-        Qt::Network
         Qt::SerialBus
         Qt::SerialBusPrivate
+)
+# Only for QTBUG-86533: link the QtNetwork that was built, when
+# QtSerialBus links it (feature modbus-tcp).
+qt_internal_extend_target(tst_qcanframeprocessor CONDITION TARGET Qt::Network
+    LIBRARIES
+        Qt::Network
 )
