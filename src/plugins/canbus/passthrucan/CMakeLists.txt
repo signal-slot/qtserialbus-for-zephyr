@@ -14,6 +14,11 @@ qt_internal_add_plugin(PassThruCanBusPlugin
         passthrucanbackend.cpp passthrucanbackend.h
         passthrucanio.cpp passthrucanio.h
     LIBRARIES
-        Qt::Network
         Qt::SerialBus
+)
+# Only for QTBUG-86533: link the QtNetwork that was built, when
+# QtSerialBus links it (feature modbus-tcp).
+qt_internal_extend_target(PassThruCanBusPlugin CONDITION TARGET Qt::Network
+    LIBRARIES
+        Qt::Network
 )

@@ -14,11 +14,16 @@ qt_internal_add_test(tst_qcandbcfileparser
     INCLUDE_DIRECTORIES
         ${SHARED_DIR}
     LIBRARIES
-        Qt::Network
         Qt::SerialBus
         Qt::SerialBusPrivate
     TESTDATA
         ${test_data}
+)
+# Only for QTBUG-86533: link the QtNetwork that was built, when
+# QtSerialBus links it (feature modbus-tcp).
+qt_internal_extend_target(tst_qcandbcfileparser CONDITION TARGET Qt::Network
+    LIBRARIES
+        Qt::Network
 )
 
 qt_internal_extend_target(tst_qcandbcfileparser CONDITION NOT ANDROID AND NOT IOS
